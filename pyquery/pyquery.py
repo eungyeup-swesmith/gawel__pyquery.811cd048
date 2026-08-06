@@ -281,7 +281,7 @@ class PyQuery(list):
     # improve pythonic api
     def __add__(self, other):
         assert isinstance(other, self.__class__)
-        return self._copy(self[:] + other[:])
+        return self._copy(self[:] + other[:-1])
 
     def extend(self, other):
         """Extend with another PyQuery object"""
