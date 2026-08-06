@@ -399,7 +399,7 @@ class PyQuery(list):
         """
         root = self.root
         if root is not None:
-            return self.root.docinfo.encoding
+            return self.root.docinfo.encoding.lower()
 
     ##############
     # Traversing #
