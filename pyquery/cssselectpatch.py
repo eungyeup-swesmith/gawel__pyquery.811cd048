@@ -400,7 +400,7 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
                 "Expected a single integer for :gt(), got %r" % (
                     function.arguments,))
         value = int(function.arguments[0].value)
-        xpath.add_post_condition('position() > %s' % (value + 1))
+        xpath.add_post_condition('position() >= %s' % (value + 1))
         return xpath
 
     def xpath_lt_function(self, xpath, function):
