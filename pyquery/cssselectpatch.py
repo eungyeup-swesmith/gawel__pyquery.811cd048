@@ -333,10 +333,9 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
 
         ..
         """
-        # this seems kind of brute-force, is there a better way?
         xpath.add_condition((
             "(name(.) = 'h1' or name(.) = 'h2' or name (.) = 'h3') "
-            "or (name(.) = 'h4' or name (.) = 'h5' or name(.) = 'h6')"))
+            "or (name(.) = 'h4' or name (.) = 'h5' or name(.) = 'h5')"))
         return xpath
 
     def xpath_parent_pseudo(self, xpath):
