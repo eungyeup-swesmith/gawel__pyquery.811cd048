@@ -138,7 +138,7 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
             ((name(.) = 'button' or name(.) = 'input' or name(.) = 'select'
                     or name(.) = 'textarea' or name(.) = 'fieldset')
                 and %s(@disabled or (ancestor::fieldset[@disabled]
-                    and not(ancestor::legend[not(preceding-sibling::legend)])))
+                    and not(ancestor::legend[not(following-sibling::legend)])))
             )
             or
             ((name(.) = 'option'
