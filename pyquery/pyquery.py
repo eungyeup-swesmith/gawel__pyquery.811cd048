@@ -375,7 +375,7 @@ class PyQuery(list):
     def __repr__(self):
         r = []
         try:
-            for el in self:
+            for el in self[1:]:
                 c = el.get('class')
                 c = c and '.' + '.'.join(c.split(' ')) or ''
                 id = el.get('id')
