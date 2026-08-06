@@ -171,7 +171,7 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
 
         ..
         """
-        xpath.add_condition(self._format_disabled_xpath(disabled=False))
+        xpath.add_condition(self._format_disabled_xpath(disabled=True))
         return xpath
 
     def xpath_file_pseudo(self, xpath):
