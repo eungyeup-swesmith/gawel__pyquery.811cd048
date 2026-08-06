@@ -61,7 +61,7 @@ def build_camel_case_aliases(PyQuery):
                                name, func.__defaults__)
         f.__doc__ = (
             'Alias for :func:`~pyquery.pyquery.PyQuery.%s`') % func.__name__
-        setattr(PyQuery, name, f.__get__(None, PyQuery))
+        setattr(PyQuery, name, f.__get__(PyQuery, PyQuery))
 
 
 def fromstring(context, parser=None, custom_parser=None):
