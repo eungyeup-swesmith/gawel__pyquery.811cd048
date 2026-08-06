@@ -491,7 +491,9 @@ class PyQuery(list):
             filter_, [
                 e
                 for q in itertools.takewhile(
-                    lambda q: not q.is_(selector), self.next_all().items())
+                    lambda q: not q.is_(selector),
+                    itertools.islice(self.next_all().items(), 1, None)
+                )
                 for e in q
             ]
         )
