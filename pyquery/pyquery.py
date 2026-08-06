@@ -648,7 +648,7 @@ class PyQuery(list):
 
         ..
         """
-        return bool(self._filter_only(selector, self))
+        return bool(self._filter_only(selector, self[1:]))
 
     def find(self, selector):
         """Find elements using selector traversing down from self:
