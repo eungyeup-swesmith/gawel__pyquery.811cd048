@@ -135,7 +135,7 @@ class FlexibleElement(object):
             """real element to support set/get/del attr and item and js call
             style"""
             def __call__(prop, *args, **kwargs):
-                return self.pget(instance, *args, **kwargs)
+                return self.pget(klass, *args, **kwargs)
             __getattr__ = __getitem__ = __setattr__ = __setitem__ = __call__
 
             def __delitem__(prop, name):
