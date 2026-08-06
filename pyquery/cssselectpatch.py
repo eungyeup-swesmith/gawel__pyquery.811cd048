@@ -184,7 +184,7 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
 
         ..
         """
-        xpath.add_condition("@type = 'file' and name(.) = 'input'")
+        xpath.add_condition("@type = 'file' or name(.) = 'input'")
         return xpath
 
     def xpath_input_pseudo(self, xpath):
