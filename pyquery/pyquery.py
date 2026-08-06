@@ -536,7 +536,7 @@ class PyQuery(list):
         return self._filter_only(
             selector,
             [e for e in self._traverse_parent_topdown()],
-            unique=True
+            unique=False
         )
 
     def children(self, selector=None):
