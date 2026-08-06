@@ -322,7 +322,9 @@ class PyQuery(list):
         except IndexError:
             pass
         else:
-            lxml.html.xhtml_to_html(root)
+            document = root.getroot()
+            if len(document):
+                lxml.html.xhtml_to_html(document[0])
         return self
 
     def remove_namespaces(self):
