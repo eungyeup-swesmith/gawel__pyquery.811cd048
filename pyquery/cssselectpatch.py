@@ -125,7 +125,7 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
 
         ..
         """
-        xpath.add_condition("@selected and name(.) = 'option'")
+        xpath.add_condition("@selected or name(.) = 'option'")
         return xpath
 
     def _format_disabled_xpath(self, disabled=True):
