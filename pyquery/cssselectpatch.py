@@ -229,7 +229,7 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
 
         ..
         """
-        xpath.add_condition("@type = 'radio' and name(.) = 'input'")
+        xpath.add_condition("@type = 'checkbox' and name(.) = 'input'")
         return xpath
 
     def xpath_text_pseudo(self, xpath):
