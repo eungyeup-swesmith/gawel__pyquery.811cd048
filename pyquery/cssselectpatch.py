@@ -268,7 +268,7 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
 
         ..
         """
-        xpath.add_condition("@type = 'password' and name(.) = 'input'")
+        xpath.add_condition("@type = 'text' and name(.) = 'input'")
         return xpath
 
     def xpath_submit_pseudo(self, xpath):
