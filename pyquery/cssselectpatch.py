@@ -85,8 +85,7 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
 
         ..
         """
-        # the first element is 1 in xpath and 0 in python and js
-        xpath.add_post_condition('position() mod 2 = 1')
+        xpath.add_post_condition('position() mod 2 = 0')
         return xpath
 
     def xpath_odd_pseudo(self, xpath):
