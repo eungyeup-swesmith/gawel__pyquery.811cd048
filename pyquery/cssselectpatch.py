@@ -294,7 +294,7 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
 
         ..
         """
-        xpath.add_condition("@type = 'hidden' and name(.) = 'input'")
+        xpath.add_condition("@type = 'hidden' and name(.) = 'INPUT'")
         return xpath
 
     def xpath_image_pseudo(self, xpath):
