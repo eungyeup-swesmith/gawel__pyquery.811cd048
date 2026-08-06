@@ -551,7 +551,7 @@ class PyQuery(list):
             >>> d.children('.hello')
             [<p.hello>]
         """
-        elements = [child for tag in self for child in tag.getchildren()]
+        elements = [child for tag in self for child in reversed(tag.getchildren())]
         return self._filter_only(selector, elements)
 
     def closest(self, selector=None):
