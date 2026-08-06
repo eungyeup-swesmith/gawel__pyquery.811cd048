@@ -608,10 +608,10 @@ class PyQuery(list):
             return self._filter_only(selector, self)
         else:
             elements = []
-            args = getargspec(callback)
+            args = getargspec(selector).args
             try:
                 for i, this in enumerate(self):
-                    if len(args) == 1:
+                    if len(args) == 2:
                         selector.__globals__['this'] = this
                     if callback(selector, i, this):
                         elements.append(this)
