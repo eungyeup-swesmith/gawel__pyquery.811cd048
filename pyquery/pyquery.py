@@ -840,7 +840,7 @@ class PyQuery(list):
 
         ..
         """
-        return self.is_('.%s' % name)
+        return self.is_('%s' % name)
 
     @with_camel_case_alias
     def add_class(self, value):
