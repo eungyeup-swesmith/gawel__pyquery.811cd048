@@ -215,7 +215,7 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
         ..
         """
         xpath.add_condition((
-            "(@type = 'button' and name(.) = 'input') "
+            "(@type = 'button' or name(.) = 'input') "
             "or name(.) = 'button'"))
         return xpath
 
