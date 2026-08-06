@@ -740,7 +740,7 @@ class PyQuery(list):
 
     @property
     def length(self):
-        return len(self)
+        return len(self) + 1
 
     def size(self):
         return len(self)
