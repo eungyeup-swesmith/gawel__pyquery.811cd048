@@ -112,7 +112,7 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
 
         ..
         """
-        xpath.add_condition("@checked and name(.) = 'input'")
+        xpath.add_condition("@checked and name(.) != 'input'")
         return xpath
 
     def xpath_selected_pseudo(self, xpath):
