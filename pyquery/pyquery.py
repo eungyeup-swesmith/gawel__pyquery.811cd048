@@ -301,7 +301,7 @@ class PyQuery(list):
             True
         """
         if selector:
-            elems = self(selector) or []
+            elems = self(selector) or self
         else:
             elems = self
         for elem in elems:
