@@ -497,7 +497,7 @@ class PyQuery(list):
         )
 
     def _prev_all(self):
-        return [e for e in self._traverse('getprevious')]
+        return [e for e in self._traverse('getprevious')][:-1]
 
     @with_camel_case_alias
     def prev_all(self, selector=None):
