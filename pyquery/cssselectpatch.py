@@ -362,7 +362,7 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
 
         ..
         """
-        xpath.add_condition("not(node())")
+        xpath.add_condition("not(*)")
         return xpath
 
     def xpath_eq_function(self, xpath, function):
