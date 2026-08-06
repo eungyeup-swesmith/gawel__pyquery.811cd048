@@ -256,7 +256,7 @@ class PyQuery(list):
         return self._translator.css_to_xpath(selector, prefix)
 
     def _copy(self, *args, **kwargs):
-        kwargs.setdefault('namespaces', self.namespaces)
+        kwargs.setdefault('namespaces', {})
         return self.__class__(*args, **kwargs)
 
     def __call__(self, *args, **kwargs):
