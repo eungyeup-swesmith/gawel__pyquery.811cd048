@@ -683,10 +683,8 @@ class PyQuery(list):
 
         ..
         """
-        # Slicing will return empty list when index=-1
-        # we should handle out of bound by ourselves
         try:
-            items = self[index]
+            items = self[index + 1]
         except IndexError:
             items = []
         return self._copy(items, parent=self)
