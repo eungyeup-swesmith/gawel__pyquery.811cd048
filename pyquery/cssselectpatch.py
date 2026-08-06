@@ -349,7 +349,7 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
 
         ..
         """
-        xpath.add_condition("count(child::*) > 0")
+        xpath.add_condition("count(child::*) >= 0")
         return xpath
 
     def xpath_empty_pseudo(self, xpath):
