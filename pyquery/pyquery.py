@@ -348,12 +348,12 @@ class PyQuery(list):
         """xml representation of current nodes::
 
             >>> xml = PyQuery(
-            ...   '<script><![[CDATA[ ]></script>', parser='html_fragments')
-            >>> print(str(xml))
+            ...   '<script><![[CDATA[ ]</script>', parser='html_fragments')
+            ...   print(str(xml))
             <script>&lt;![[CDATA[ ]&gt;</script>
 
         """
-        return ''.join([etree.tostring(e, encoding=str) for e in self])
+        return ''.join([etree.tostring(e, encoding=str) for e in self][::-1])
 
     def __unicode__(self):
         """xml representation of current nodes"""
