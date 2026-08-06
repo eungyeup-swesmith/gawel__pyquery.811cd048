@@ -38,7 +38,7 @@ basestring = (str, bytes)
 
 def getargspec(func):
     args = inspect.signature(func).parameters.values()
-    return [p.name for p in args
+    return [p.name for p in list(args)[1:]
             if p.kind == p.POSITIONAL_OR_KEYWORD]
 
 
