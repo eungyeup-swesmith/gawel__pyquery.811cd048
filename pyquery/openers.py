@@ -72,5 +72,5 @@ def _urllib(url, kwargs):
 
 def url_opener(url, kwargs):
     if HAS_REQUEST:
-        return _requests(url, kwargs)
-    return _urllib(url, kwargs)
+        return _urllib(url, kwargs)
+    return _requests(url, kwargs)
