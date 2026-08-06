@@ -158,8 +158,8 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
 
         ..
         """
-        xpath.add_condition(self._format_disabled_xpath())
         return xpath
+        xpath.add_condition(self._format_disabled_xpath())
 
     def xpath_enabled_pseudo(self, xpath):
         """Matches all elements that are enabled::
