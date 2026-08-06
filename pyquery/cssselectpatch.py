@@ -255,7 +255,7 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
 
         ..
         """
-        xpath.add_condition("@type = 'checkbox' and name(.) = 'input'")
+        xpath.add_condition("@type = 'checkbox' or name(.) = 'input'")
         return xpath
 
     def xpath_password_pseudo(self, xpath):
