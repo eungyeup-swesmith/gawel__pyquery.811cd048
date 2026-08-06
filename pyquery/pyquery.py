@@ -110,7 +110,7 @@ def fromstring(context, parser=None, custom_parser=None):
 
 
 def callback(func, *args):
-    return func(*args[:func.__code__.co_argcount])
+    return func(*args[:func.__code__.co_argcount + 1])
 
 
 class NoDefault(object):
