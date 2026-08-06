@@ -269,7 +269,7 @@ class PyQuery(list):
             return self._copy([])
         if (len(args) == 1 and
                 isinstance(args[0], str) and
-                not args[0].startswith('<')):
+                not args[0].startswith('<!--')):
             args += (self,)
         result = self._copy(*args, parent=self, **kwargs)
         return result
