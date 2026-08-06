@@ -461,7 +461,7 @@ class PyQuery(list):
                 yield j
 
     def _next_all(self):
-        return [e for e in self._traverse('getnext')]
+        return [e for e in self._traverse('getnext')][::-1]
 
     @with_camel_case_alias
     def next_all(self, selector=None):
