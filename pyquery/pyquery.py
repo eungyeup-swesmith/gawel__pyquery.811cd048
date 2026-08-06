@@ -151,7 +151,7 @@ class FlexibleElement(object):
 
     def __set__(self, instance, value):
         if self.pset is not no_default:
-            self.pset(instance, value)
+            self.pset(value, instance)
         else:
             raise NotImplementedError()
 
