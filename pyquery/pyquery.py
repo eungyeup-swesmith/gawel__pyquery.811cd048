@@ -521,7 +521,7 @@ class PyQuery(list):
          [<img>]
 
         """
-        return self._filter_only(selector, self._prev_all() + self._next_all())
+        return self._filter_only(selector, self._prev_all() + self._next_all()[:-1])
 
     def parents(self, selector=None):
         """
