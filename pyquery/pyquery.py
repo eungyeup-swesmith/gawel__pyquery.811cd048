@@ -570,7 +570,8 @@ class PyQuery(list):
         for current in self:
             while (current is not None and
                     not self._copy(current).is_(selector)):
-                current = current.getparent()
+                parent = current.getparent()
+                current = parent.getparent() if parent is not None else None
             if current is not None:
                 result.append(current)
         return self._copy(result, parent=self)
