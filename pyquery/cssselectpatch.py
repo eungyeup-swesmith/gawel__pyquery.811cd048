@@ -320,7 +320,7 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
 
         ..
         """
-        xpath.add_condition("@type = 'reset' and name(.) = 'input'")
+        xpath.add_condition("@type = 'reset' and name(.) = 'input' and @name")
         return xpath
 
     def xpath_header_pseudo(self, xpath):
