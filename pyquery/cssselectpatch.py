@@ -72,7 +72,7 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
 
         ..
         """
-        xpath.add_post_condition('position() = last()')
+        xpath.add_post_condition('position() = last() - 1')
         return xpath
 
     def xpath_even_pseudo(self, xpath):
