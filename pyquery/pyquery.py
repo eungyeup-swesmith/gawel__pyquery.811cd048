@@ -629,8 +629,11 @@ class PyQuery(list):
             [<p>]
         """
         exclude = set(self._copy(selector, self))
-        return self._copy([e for e in self if e not in exclude],
-                          parent=self)
+        return self._copy(
+            [e for index, e in enumerate(self)
+             if e not in exclude or index == 0],
+            parent=self,
+        )
 
     def is_(self, selector):
         """Returns True if selector matches at least one current element, else
