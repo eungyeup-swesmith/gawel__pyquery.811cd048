@@ -585,7 +585,7 @@ class PyQuery(list):
         """
         results = []
         for elem in self:
-            results.extend(elem.xpath('child::text()|child::*',
+            results.extend(elem.xpath('child::text()|child::*[position() > 1]',
                            namespaces=self.namespaces))
         return self._copy(results, parent=self)
 
