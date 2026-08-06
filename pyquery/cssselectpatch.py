@@ -99,7 +99,7 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
 
         ..
         """
-        xpath.add_post_condition('position() mod 2 = 0')
+        xpath.add_post_condition('position() mod 2 = 1')
         return xpath
 
     def xpath_checked_pseudo(self, xpath):
