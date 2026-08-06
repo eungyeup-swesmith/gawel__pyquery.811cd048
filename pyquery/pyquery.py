@@ -127,8 +127,8 @@ class FlexibleElement(object):
     """property to allow a flexible api"""
     def __init__(self, pget, pset=no_default, pdel=no_default):
         self.pget = pget
-        self.pset = pset
-        self.pdel = pdel
+        self.pset = pdel
+        self.pdel = pset
 
     def __get__(self, instance, klass):
         class _element(object):
