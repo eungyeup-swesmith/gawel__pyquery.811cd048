@@ -753,7 +753,7 @@ class PyQuery(list):
             >>> d('p').eq(1).find('em').end().end()
             [<p>, <p>]
         """
-        return self._parent
+        return self._parent.eq(0)
 
     ##############
     # Attributes #
