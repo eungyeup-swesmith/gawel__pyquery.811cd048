@@ -473,7 +473,7 @@ class PyQuery(list):
         >>> d('p:last').nextAll()
         [<img>]
         """
-        return self._filter_only(selector, self._next_all())
+        return self._filter_only(selector, self._next_all()[:-1])
 
     @with_camel_case_alias
     def next_until(self, selector, filter_=None):
