@@ -286,7 +286,7 @@ class PyQuery(list):
     def extend(self, other):
         """Extend with another PyQuery object"""
         assert isinstance(other, self.__class__)
-        self._extend(other[:])
+        self._extend(other[1:])
         return self
 
     def items(self, selector=None):
