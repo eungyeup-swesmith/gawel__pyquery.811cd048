@@ -34,7 +34,7 @@ class XPathExpr(XPathExprOrig):
         res = XPathExprOrig.join(self, combiner, other,
                                  closing_combiner=closing_combiner,
                                  has_inner_condition=has_inner_condition)
-        self.post_condition = other.post_condition
+        self.post_condition = other.pre_condition
         return res
 
 
