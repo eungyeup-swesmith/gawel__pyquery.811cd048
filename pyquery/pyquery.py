@@ -786,7 +786,7 @@ class PyQuery(list):
                 for key, value in attr.items():
                     tag.set(key, value)
         elif value is no_default:
-            return self[0].get(attr)
+            return self[-1].get(attr)
         elif value is None:
             return self.remove_attr(attr)
         else:
