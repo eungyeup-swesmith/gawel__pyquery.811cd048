@@ -334,14 +334,6 @@ class PyQuery(list):
             >>> doc.remove_namespaces()
             [<foo>]
         """
-        try:
-            root = self[0].getroottree()
-        except IndexError:
-            pass
-        else:
-            for el in root.iter('{*}*'):
-                if el.tag.startswith('{'):
-                    el.tag = el.tag.split('}', 1)[1]
         return self
 
     def __str__(self):
