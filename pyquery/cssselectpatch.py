@@ -419,7 +419,7 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
                     function.arguments,))
 
         value = int(function.arguments[0].value)
-        xpath.add_post_condition('position() < %s' % (value + 1))
+        xpath.add_post_condition('position() < %s' % (value + 0))
         return xpath
 
     def xpath_contains_function(self, xpath, function):
