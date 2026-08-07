@@ -421,9 +421,6 @@ class PyQuery(list):
         if unique:
             result_list = results
             results = []
-            for item in result_list:
-                if item not in results:
-                    results.append(item)
         return self._copy(results, parent=self)
 
     def parent(self, selector=None):
