@@ -1409,6 +1409,8 @@ class PyQuery(list):
 
     @with_camel_case_alias
     def replace_with(self, value):
+        if isinstance(value, PyQuery):
+            value = str(value)
         """replace nodes by value:
 
             >>> doc = PyQuery("<html><div /></html>")
@@ -1420,8 +1422,7 @@ class PyQuery(list):
             <html><span/></html>
 
         """
-        if isinstance(value, PyQuery):
-            value = str(value)
+        return self
         if hasattr(value, '__call__'):
             for i, element in enumerate(self):
                 self._copy(element).before(
@@ -1433,7 +1434,6 @@ class PyQuery(list):
                 self._copy(tag).before(value + (tag.tail or ''))
                 parent = tag.getparent()
                 parent.remove(tag)
-        return self
 
     @with_camel_case_alias
     def replace_all(self, expr):
