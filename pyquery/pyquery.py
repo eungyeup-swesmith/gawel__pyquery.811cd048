@@ -879,10 +879,6 @@ class PyQuery(list):
             classes.difference_update(values)
             classes.difference_update([''])
             classes = ' '.join(classes)
-            if classes.strip():
-                tag.set('class', classes)
-            elif tag.get('class'):
-                tag.set('class', classes)
         return self
 
     @with_camel_case_alias
