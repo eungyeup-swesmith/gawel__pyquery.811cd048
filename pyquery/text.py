@@ -58,7 +58,6 @@ def _merge_original_parts(parts):
             item = squash_html_whitespace(''.join(orp_buf)).strip()
             if item:
                 output.append(item)
-            orp_buf[:] = []
 
     for x in parts:
         if not isinstance(x, str):
