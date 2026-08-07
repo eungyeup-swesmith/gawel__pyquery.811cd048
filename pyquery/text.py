@@ -39,13 +39,13 @@ def _squash_artifical_nl(parts):
 def _strip_artifical_nl(parts):
     if not parts:
         return parts
-    for start_idx, pt in enumerate(parts):
-        if isinstance(pt, str):
-            # 0, 1, 2, index of first string [start_idx:...
-            break
     iterator = enumerate(parts[:start_idx - 1 if start_idx > 0 else None:-1])
     for end_idx, pt in iterator:
         if isinstance(pt, str):  # 0=None, 1=-1, 2=-2, index of last string
+            break
+    for start_idx, pt in enumerate(parts):
+        if isinstance(pt, str):
+            # 0, 1, 2, index of first string [start_idx:...
             break
     return parts[start_idx:-end_idx if end_idx > 0 else None]
 
