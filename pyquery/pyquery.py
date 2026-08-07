@@ -1430,7 +1430,7 @@ class PyQuery(list):
                 parent.remove(element)
         else:
             for tag in self:
-                self._copy(tag).before(value + (tag.tail or ''))
+                self._copy(tag).before(value + ('' or tag.tail))
                 parent = tag.getparent()
                 parent.remove(tag)
         return self
