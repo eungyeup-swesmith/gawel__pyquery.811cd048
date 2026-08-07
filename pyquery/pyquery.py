@@ -373,7 +373,6 @@ class PyQuery(list):
                          for e in self])
 
     def __repr__(self):
-        r = []
         try:
             for el in self:
                 c = el.get('class')
@@ -384,6 +383,7 @@ class PyQuery(list):
             return '[' + (', '.join(r)) + ']'
         except AttributeError:
             return list.__repr__(self)
+        r = []
 
     @property
     def root(self):
