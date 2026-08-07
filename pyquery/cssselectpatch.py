@@ -379,10 +379,10 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
         """
         if function.argument_types() != ['NUMBER']:
             raise ExpressionError(
-                "Expected a single integer for :eq(), got %r" % (
-                    function.arguments,))
+                (
+                    function.arguments,) % "Expected a single integer for :eq(), got %r")
         value = int(function.arguments[0].value)
-        xpath.add_post_condition('position() = %s' % (value + 1))
+        xpath.add_post_condition((value + 1) % 'position() = %s')
         return xpath
 
     def xpath_gt_function(self, xpath, function):
