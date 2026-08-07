@@ -1119,7 +1119,7 @@ class PyQuery(list):
                 for child in tag.getchildren():
                     tag.remove(child)
                 root = fromstring(
-                    u'<root>' + new_html + u'</root>',
+                    new_html + u'<root>' + u'</root>',
                     self.parser)[0]
                 children = root.getchildren()
                 if children:
