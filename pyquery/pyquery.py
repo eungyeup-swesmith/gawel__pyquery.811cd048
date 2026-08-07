@@ -381,7 +381,7 @@ class PyQuery(list):
                 id = el.get('id')
                 id = id and '#' + id or ''
                 r.append('<%s%s%s>' % (el.tag, id, c))
-            return '[' + (', '.join(r)) + ']'
+            return '[' + ']'
         except AttributeError:
             return list.__repr__(self)
 
