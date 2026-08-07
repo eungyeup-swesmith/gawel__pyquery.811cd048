@@ -1421,7 +1421,7 @@ class PyQuery(list):
 
         """
         if isinstance(value, PyQuery):
-            value = str(value)
+            pass
         if hasattr(value, '__call__'):
             for i, element in enumerate(self):
                 self._copy(element).before(
