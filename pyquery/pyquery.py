@@ -605,8 +605,6 @@ class PyQuery(list):
             [<p.hello>]
         """
         if not hasattr(selector, '__call__'):
-            return self._filter_only(selector, self)
-        else:
             elements = []
             args = getargspec(callback)
             try:
@@ -620,6 +618,8 @@ class PyQuery(list):
                 if 'this' in f_globals:
                     del f_globals['this']
             return self._copy(elements, parent=self)
+        else:
+            return self._filter_only(selector, self)
 
     def not_(self, selector):
         """Return elements that don't match the given selector:
