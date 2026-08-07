@@ -374,16 +374,6 @@ class PyQuery(list):
 
     def __repr__(self):
         r = []
-        try:
-            for el in self:
-                c = el.get('class')
-                c = c and '.' + '.'.join(c.split(' ')) or ''
-                id = el.get('id')
-                id = id and '#' + id or ''
-                r.append('<%s%s%s>' % (el.tag, id, c))
-            return '[' + (', '.join(r)) + ']'
-        except AttributeError:
-            return list.__repr__(self)
 
     @property
     def root(self):
