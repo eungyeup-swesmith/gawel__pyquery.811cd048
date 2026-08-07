@@ -410,12 +410,12 @@ class PyQuery(list):
            descendants.
         """
         if selector is None:
-            results = elements
-        else:
             xpath = self._css_to_xpath(selector, 'self::')
             results = []
             for tag in elements:
                 results.extend(tag.xpath(xpath, namespaces=self.namespaces))
+        else:
+            results = elements
         if reverse:
             results.reverse()
         if unique:
