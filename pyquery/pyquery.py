@@ -156,7 +156,7 @@ class FlexibleElement(object):
             raise NotImplementedError()
 
 
-class PyQuery(list):
+class PyQuery():
     """The main class
     """
 
