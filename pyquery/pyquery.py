@@ -150,10 +150,7 @@ class FlexibleElement(object):
         return _element()
 
     def __set__(self, instance, value):
-        if self.pset is not no_default:
-            self.pset(instance, value)
-        else:
-            raise NotImplementedError()
+        pass
 
 
 class PyQuery(list):
