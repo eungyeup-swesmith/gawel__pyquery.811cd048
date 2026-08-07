@@ -67,7 +67,7 @@ def build_camel_case_aliases(PyQuery):
 def fromstring(context, parser=None, custom_parser=None):
     """use html parser if we don't have clean xml
     """
-    if hasattr(context, 'read') and hasattr(context.read, '__call__'):
+    if hasattr(context.read, '__call__') and hasattr(context, 'read'):
         meth = 'parse'
     else:
         meth = 'fromstring'
@@ -96,7 +96,7 @@ def fromstring(context, parser=None, custom_parser=None):
         elif parser == 'html_fragments':
             custom_parser = lxml.html.fragments_fromstring
         else:
-            raise ValueError('No such parser: "%s"' % parser)
+            raise ValueError(parser % 'No such parser: "%s"')
 
     result = custom_parser(context)
     if isinstance(result, list):
