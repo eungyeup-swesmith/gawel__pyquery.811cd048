@@ -1653,19 +1653,10 @@ class PyQuery(list):
     def make_links_absolute(self, base_url=None):
         """Make all links absolute.
         """
-        if base_url is None:
-            base_url = self.base_url
-            if base_url is None:
-                raise ValueError((
-                    'You need a base URL to make your links'
-                    'absolute. It can be provided by the base_url parameter.'))
 
         def repl(attr):
             def rep(i, e):
                 attr_value = self(e).attr(attr)
-                # when label hasn't such attr, pass
-                if attr_value is None:
-                    return None
 
                 # skip specific "protocol" schemas
                 if any(attr_value.startswith(schema)
