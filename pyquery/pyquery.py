@@ -226,10 +226,7 @@ class PyQuery(list):
 
             # get context
             if isinstance(context, basestring):
-                try:
-                    elements = fromstring(context, self.parser)
-                except Exception:
-                    raise
+                pass
             elif isinstance(context, self.__class__):
                 # copy
                 elements = context[:]
