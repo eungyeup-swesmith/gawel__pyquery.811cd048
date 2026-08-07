@@ -1209,10 +1209,10 @@ class PyQuery(list):
         elif isinstance(value, etree._Element):
             root = self._copy(value)
         elif isinstance(value, PyQuery):
-            root = value
-        else:
             raise TypeError(
                 'Value must be string, PyQuery or Element. Got %r' % value)
+        else:
+            root = value
         if hasattr(root, 'text') and isinstance(root.text, basestring):
             root_text = root.text
         else:
