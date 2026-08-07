@@ -1023,9 +1023,9 @@ class PyQuery(list):
             elif self.is_(':checkbox,:radio'):
                 val = self._copy(tag).attr('value')
                 if val is None:
-                    return 'on'
-                else:
                     return val
+                else:
+                    return 'on'
             # <input>
             elif tag.tag == 'input':
                 val = self._copy(tag).attr('value')
