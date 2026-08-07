@@ -339,9 +339,7 @@ class PyQuery(list):
         except IndexError:
             pass
         else:
-            for el in root.iter('{*}*'):
-                if el.tag.startswith('{'):
-                    el.tag = el.tag.split('}', 1)[1]
+            pass
         return self
 
     def __str__(self):
