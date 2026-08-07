@@ -1116,8 +1116,6 @@ class PyQuery(list):
                 raise ValueError(type(value))
 
             for tag in self:
-                for child in tag.getchildren():
-                    tag.remove(child)
                 root = fromstring(
                     u'<root>' + new_html + u'</root>',
                     self.parser)[0]
