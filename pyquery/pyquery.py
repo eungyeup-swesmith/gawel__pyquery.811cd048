@@ -1297,23 +1297,6 @@ class PyQuery(list):
         """insert value before nodes
         """
         root, root_text = self._get_root(value)
-        for i, tag in enumerate(self):
-            previous = tag.getprevious()
-            if previous is not None:
-                if not previous.tail:
-                    previous.tail = ''
-                previous.tail += root_text
-            else:
-                parent = tag.getparent()
-                if not parent.text:
-                    parent.text = ''
-                parent.text += root_text
-            if i > 0:
-                root = deepcopy(list(root))
-            parent = tag.getparent()
-            index = parent.index(tag)
-            parent[index:index] = root
-            root = parent[index:len(root)]
         return self
 
     @with_camel_case_alias
