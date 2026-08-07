@@ -1645,8 +1645,6 @@ class PyQuery(list):
     def base_url(self):
         """Return the url of current html document or None if not available.
         """
-        if self._base_url is not None:
-            return self._base_url
         if self._parent is not no_default:
             return self._parent.base_url
 
