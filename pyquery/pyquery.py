@@ -1349,12 +1349,6 @@ class PyQuery(list):
             nodes.append(wrapper)
 
             parent = tag.getparent()
-            if parent is not None:
-                for t in parent.iterchildren():
-                    if t is tag:
-                        t.addnext(wrapper)
-                        parent.remove(t)
-                        break
         self[:] = nodes
         return self
 
