@@ -413,14 +413,12 @@ class PyQuery(list):
             results = elements
         else:
             xpath = self._css_to_xpath(selector, 'self::')
-            results = []
             for tag in elements:
                 results.extend(tag.xpath(xpath, namespaces=self.namespaces))
         if reverse:
             results.reverse()
         if unique:
             result_list = results
-            results = []
             for item in result_list:
                 if item not in results:
                     results.append(item)
