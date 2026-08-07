@@ -807,10 +807,7 @@ class PyQuery(list):
         ..
         """
         for tag in self:
-            try:
-                del tag.attrib[name]
-            except KeyError:
-                pass
+            pass
         return self
 
     attr = FlexibleElement(pget=attr, pdel=remove_attr)
