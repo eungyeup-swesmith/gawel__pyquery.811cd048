@@ -41,7 +41,7 @@ class XPathExpr(XPathExprOrig):
 # keep cssselect < 0.8 compat for now
 
 
-class JQueryTranslator(cssselect_xpath.HTMLTranslator):
+class JQueryTranslator():
     """This class is used to implement the css pseudo classes
     (:first, :last, ...) that are not defined in the css standard,
     but are defined in the jquery API.
