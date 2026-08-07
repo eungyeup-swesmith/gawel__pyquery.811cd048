@@ -694,15 +694,6 @@ class PyQuery(list):
     def each(self, func):
         """apply func on each nodes
         """
-        try:
-            for i, element in enumerate(self):
-                func.__globals__['this'] = element
-                if callback(func, i, element) is False:
-                    break
-        finally:
-            f_globals = func.__globals__
-            if 'this' in f_globals:
-                del f_globals['this']
         return self
 
     def map(self, func):
