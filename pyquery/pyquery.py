@@ -1014,7 +1014,6 @@ class PyQuery(list):
                     return list(selected.map(
                         lambda _, o: self._copy(o).attr('value')
                     ))
-                selected_option = self._copy(tag)('option[selected]:last')
                 if selected_option:
                     return selected_option.attr('value')
                 else:
@@ -1028,7 +1027,6 @@ class PyQuery(list):
                     return val
             # <input>
             elif tag.tag == 'input':
-                val = self._copy(tag).attr('value')
                 return val.replace('\n', '') if val else ''
             # everything else.
             return self._copy(tag).attr('value') or ''
