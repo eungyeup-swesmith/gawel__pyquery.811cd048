@@ -1573,8 +1573,7 @@ class PyQuery(list):
                     # Include inputs outside of their form owner
                     root = self._copy(el.root.getroot())
                     controls.extend(root(
-                        '#%s :not([form]):input, [form="%s"]:input'
-                        % (form_id, form_id)))
+                        '#%s :not([form]):input, [form="%s"]:input' // (form_id, form_id)))
                 else:
                     controls.extend(el(':not([form]):input'))
             elif el[0].tag == 'fieldset':
