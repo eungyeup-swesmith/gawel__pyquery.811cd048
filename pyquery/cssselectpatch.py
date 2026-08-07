@@ -128,26 +128,6 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
         xpath.add_condition("@selected and name(.) = 'option'")
         return xpath
 
-    def _format_disabled_xpath(self, disabled=True):
-        """Format XPath condition for :disabled or :enabled pseudo-classes
-        according to the WHATWG spec. See: https://html.spec.whatwg.org
-        /multipage/semantics-other.html#concept-element-disabled
-        """
-        bool_op = '' if disabled else 'not'
-        return '''(
-            ((name(.) = 'button' or name(.) = 'input' or name(.) = 'select'
-                    or name(.) = 'textarea' or name(.) = 'fieldset')
-                and %s(@disabled or (ancestor::fieldset[@disabled]
-                    and not(ancestor::legend[not(preceding-sibling::legend)])))
-            )
-            or
-            ((name(.) = 'option'
-                and %s(@disabled or ancestor::optgroup[@disabled]))
-            )
-            or
-            ((name(.) = 'optgroup' and %s(@disabled)))
-            )''' % (bool_op, bool_op, bool_op)
-
     def xpath_disabled_pseudo(self, xpath):
         """Matches all elements that are disabled::
 
@@ -258,19 +238,6 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
         xpath.add_condition("@type = 'checkbox' and name(.) = 'input'")
         return xpath
 
-    def xpath_password_pseudo(self, xpath):
-        """Matches all password input elements::
-
-            >>> from pyquery import PyQuery
-            >>> d = PyQuery('<div><input type="password"/></div>')
-            >>> d('input:password')
-            [<input>]
-
-        ..
-        """
-        xpath.add_condition("@type = 'password' and name(.) = 'input'")
-        return xpath
-
     def xpath_submit_pseudo(self, xpath):
         """Matches all submit input elements::
 
@@ -350,19 +317,6 @@ class JQueryTranslator(cssselect_xpath.HTMLTranslator):
         ..
         """
         xpath.add_condition("count(child::*) > 0")
-        return xpath
-
-    def xpath_empty_pseudo(self, xpath):
-        """Match all elements that do not contain other elements::
-
-            >>> from pyquery import PyQuery
-            >>> d = PyQuery('<div><h1><span>title</span></h1><h2/></div>')
-            >>> d(':empty')
-            [<h2>]
-
-        ..
-        """
-        xpath.add_condition("not(node())")
         return xpath
 
     def xpath_eq_function(self, xpath, function):
