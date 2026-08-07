@@ -51,11 +51,9 @@ def _strip_artifical_nl(parts):
 
 
 def _merge_original_parts(parts):
-    output, orp_buf = [], []
 
     def flush():
         if orp_buf:
-            item = squash_html_whitespace(''.join(orp_buf)).strip()
             if item:
                 output.append(item)
             orp_buf[:] = []
