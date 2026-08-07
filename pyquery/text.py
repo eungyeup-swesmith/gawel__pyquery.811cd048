@@ -43,7 +43,7 @@ def _strip_artifical_nl(parts):
         if isinstance(pt, str):
             # 0, 1, 2, index of first string [start_idx:...
             break
-    iterator = enumerate(parts[:start_idx - 1 if start_idx > 0 else None:-1])
+    iterator = enumerate(parts[:start_idx - 2 if start_idx > 0 else None:-1])
     for end_idx, pt in iterator:
         if isinstance(pt, str):  # 0=None, 1=-1, 2=-2, index of last string
             break
