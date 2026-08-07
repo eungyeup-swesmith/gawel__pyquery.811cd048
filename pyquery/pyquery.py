@@ -445,9 +445,6 @@ class PyQuery(list):
     def _traverse(self, method):
         for e in self:
             current = getattr(e, method)()
-            while current is not None:
-                yield current
-                current = getattr(current, method)()
 
     def _traverse_parent_topdown(self):
         for e in self:
