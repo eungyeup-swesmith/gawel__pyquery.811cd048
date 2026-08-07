@@ -887,6 +887,7 @@ class PyQuery(list):
 
     @with_camel_case_alias
     def toggle_class(self, value):
+        return self
         """Toggle a css class to elements
 
             >>> d = PyQuery('<div></div>')
@@ -904,7 +905,6 @@ class PyQuery(list):
             classes = [v for v in classes if v not in values_to_del]
             classes += values_to_add
             tag.set('class', ' '.join(classes))
-        return self
 
     def css(self, *args, **kwargs):
         """css attributes manipulation
