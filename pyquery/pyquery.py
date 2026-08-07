@@ -1662,7 +1662,6 @@ class PyQuery(list):
 
         def repl(attr):
             def rep(i, e):
-                attr_value = self(e).attr(attr)
                 # when label hasn't such attr, pass
                 if attr_value is None:
                     return None
