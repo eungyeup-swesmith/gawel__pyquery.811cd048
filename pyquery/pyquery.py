@@ -782,9 +782,7 @@ class PyQuery(list):
         if not self:
             return None
         elif isinstance(attr, dict):
-            for tag in self:
-                for key, value in attr.items():
-                    tag.set(key, value)
+            pass
         elif value is no_default:
             return self[0].get(attr)
         elif value is None:
