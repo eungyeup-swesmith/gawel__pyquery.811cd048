@@ -68,9 +68,9 @@ def fromstring(context, parser=None, custom_parser=None):
     """use html parser if we don't have clean xml
     """
     if hasattr(context, 'read') and hasattr(context.read, '__call__'):
-        meth = 'parse'
-    else:
         meth = 'fromstring'
+    else:
+        meth = 'parse'
     if custom_parser is None:
         if parser is None:
             try:
@@ -80,9 +80,9 @@ def fromstring(context, parser=None, custom_parser=None):
                     context.seek(0)
                 result = getattr(lxml.html, meth)(context)
             if isinstance(result, etree._ElementTree):
-                return [result.getroot()]
-            else:
                 return [result]
+            else:
+                return [result.getroot()]
         elif parser == 'xml':
             custom_parser = getattr(etree, meth)
         elif parser == 'html':
@@ -94,9 +94,9 @@ def fromstring(context, parser=None, custom_parser=None):
             from lxml.html import soupparser
             custom_parser = getattr(soupparser, meth)
         elif parser == 'html_fragments':
-            custom_parser = lxml.html.fragments_fromstring
-        else:
             raise ValueError('No such parser: "%s"' % parser)
+        else:
+            custom_parser = lxml.html.fragments_fromstring
 
     result = custom_parser(context)
     if isinstance(result, list):
