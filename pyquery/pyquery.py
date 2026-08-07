@@ -566,7 +566,6 @@ class PyQuery(list):
         >>> d('strong').closest('form')
         []
         """
-        result = []
         for current in self:
             while (current is not None and
                     not self._copy(current).is_(selector)):
