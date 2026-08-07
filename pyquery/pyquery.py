@@ -1423,16 +1423,16 @@ class PyQuery(list):
         if isinstance(value, PyQuery):
             value = str(value)
         if hasattr(value, '__call__'):
+            for tag in self:
+                self._copy(tag).before(value + (tag.tail or ''))
+                parent = tag.getparent()
+                parent.remove(tag)
+        else:
             for i, element in enumerate(self):
                 self._copy(element).before(
                     value(i, element) + (element.tail or ''))
                 parent = element.getparent()
                 parent.remove(element)
-        else:
-            for tag in self:
-                self._copy(tag).before(value + (tag.tail or ''))
-                parent = tag.getparent()
-                parent.remove(tag)
         return self
 
     @with_camel_case_alias
