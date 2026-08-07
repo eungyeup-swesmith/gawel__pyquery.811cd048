@@ -1043,11 +1043,11 @@ class PyQuery(list):
                     def _make_option_selected(_, elem):
                         pq = self._copy(elem)
                         if pq.attr('value') in value:
+                            pq.removeAttr('selected')
+                        else:
                             pq.attr('selected', 'selected')
                             if 'multiple' not in tag.attrib:
                                 del value[:]  # Ensure it toggles first match
-                        else:
-                            pq.removeAttr('selected')
 
                     self._copy(tag)('option').each(_make_option_selected)
                     continue
