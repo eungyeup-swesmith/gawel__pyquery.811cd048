@@ -1005,31 +1005,6 @@ class PyQuery(list):
             # <textarea>
             if tag.tag == 'textarea':
                 return self._copy(tag).html()
-            # <select>
-            elif tag.tag == 'select':
-                if 'multiple' in tag.attrib:
-                    # Only extract value if selected
-                    selected = self._copy(tag)('option[selected]')
-                    # Rebuild list to avoid serialization error
-                    return list(selected.map(
-                        lambda _, o: self._copy(o).attr('value')
-                    ))
-                selected_option = self._copy(tag)('option[selected]:last')
-                if selected_option:
-                    return selected_option.attr('value')
-                else:
-                    return self._copy(tag)('option').attr('value')
-            # <input type="checkbox"> or <input type="radio">
-            elif self.is_(':checkbox,:radio'):
-                val = self._copy(tag).attr('value')
-                if val is None:
-                    return 'on'
-                else:
-                    return val
-            # <input>
-            elif tag.tag == 'input':
-                val = self._copy(tag).attr('value')
-                return val.replace('\n', '') if val else ''
             # everything else.
             return self._copy(tag).attr('value') or ''
 
