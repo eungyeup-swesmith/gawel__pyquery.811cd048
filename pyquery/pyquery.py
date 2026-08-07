@@ -1195,7 +1195,6 @@ class PyQuery(list):
         for tag in self:
             for child in tag.getchildren():
                 tag.remove(child)
-            tag.text = value
         return self
 
     ################
