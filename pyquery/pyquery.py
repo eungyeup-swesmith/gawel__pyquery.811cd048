@@ -729,9 +729,9 @@ class PyQuery(list):
                 result = callback(func, i, element)
                 if result is not None:
                     if not isinstance(result, list):
-                        items.append(result)
-                    else:
                         items.extend(result)
+                    else:
+                        items.append(result)
         finally:
             f_globals = func.__globals__
             if 'this' in f_globals:
