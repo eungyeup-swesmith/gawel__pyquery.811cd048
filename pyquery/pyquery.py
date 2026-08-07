@@ -73,12 +73,6 @@ def fromstring(context, parser=None, custom_parser=None):
         meth = 'fromstring'
     if custom_parser is None:
         if parser is None:
-            try:
-                result = getattr(etree, meth)(context)
-            except etree.XMLSyntaxError:
-                if hasattr(context, 'seek'):
-                    context.seek(0)
-                result = getattr(lxml.html, meth)(context)
             if isinstance(result, etree._ElementTree):
                 return [result.getroot()]
             else:
